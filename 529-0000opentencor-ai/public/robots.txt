@@ -1,0 +1,13 @@
+# OpenTencor AI — robots.txt
+User-agent: *
+Allow: /
+
+# Private application areas — not for indexing
+Disallow: /login
+Disallow: /signup
+Disallow: /dashboard
+Disallow: /seller
+Disallow: /admin
+Disallow: /checkout
+
+Sitemap: https://opentencor.ai/sitemap.xml

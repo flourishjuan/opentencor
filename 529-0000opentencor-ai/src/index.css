@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   OpenTencor AI — global styles
+   Aesthetic: "data center at night" — deep ink surfaces, a single
+   electric-lime signal accent, fine grid + glow atmosphere.
+   ============================================================ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-mist font-sans antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Atmospheric background: fixed grid + radial glow */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 80%);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    height: 700px;
+    z-index: -1;
+    background: radial-gradient(
+      circle at center,
+      rgba(200, 242, 78, 0.10) 0%,
+      rgba(200, 242, 78, 0.04) 32%,
+      transparent 66%
+    );
+    pointer-events: none;
+    filter: blur(8px);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-snow;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(200, 242, 78, 0.28);
+    color: #f3f5f8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0b0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232733;
+    border-radius: 999px;
+    border: 3px solid #0a0b0e;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2f3543;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #c8f24e;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-signal;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-signal;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-signal text-ink hover:bg-signal-dim;
+    box-shadow: 0 0 0 1px rgba(200, 242, 78, 0.3), 0 12px 40px -12px rgba(200, 242, 78, 0.55);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    @apply btn border border-line-2 bg-white/[0.02] text-snow hover:border-signal hover:text-signal;
+  }
+  .btn-ghost {
+    @apply btn text-mist hover:text-snow;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-2xl border border-line bg-ink-2/80 backdrop-blur-sm;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:border-line-2 hover:bg-ink-3/80;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-mist;
+  }
+
+  .stat-num {
+    @apply font-display text-4xl font-bold text-snow sm:text-5xl;
+  }
+
+  /* Forms */
+  .field {
+    @apply w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-snow placeholder:text-fog transition-colors focus:border-signal focus:outline-none;
+  }
+  .label {
+    @apply mb-2 block font-mono text-xs uppercase tracking-wider text-fog;
+  }
+
+  /* Nav links */
+  .navlink {
+    @apply relative text-sm font-medium text-mist transition-colors hover:text-snow;
+  }
+  .navlink-active {
+    @apply text-snow;
+  }
+
+  .hairline {
+    @apply border-t border-line;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}

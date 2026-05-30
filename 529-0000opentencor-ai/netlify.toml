@@ -1,0 +1,46 @@
+# ============================================================
+#  OpenTencor AI — Netlify configuration
+#  Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+# ============================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# --- Local development (netlify dev) ---------------------------------
+[dev]
+  command = "npm run dev:vite"
+  targetPort = 5173   # Vite's default port
+  port = 8888         # netlify dev proxy port -> http://localhost:8888
+  framework = "#custom"
+
+# --- Serverless functions -------------------------------------------
+[functions]
+  node_bundler = "esbuild"
+  # Stripe webhook needs the raw request body, so keep it external/streamed.
+  external_node_modules = ["stripe"]
+
+# --- Security headers ------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# --- API alias: /api/* -> serverless functions ----------------------
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# --- SPA fallback: everything else -> index.html --------------------
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
